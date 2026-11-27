@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Ôn Thi Cuối Kì I - Môn Công Nghệ Lớp 3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-dark: #0f2544;
+            --navy-primary: #1a3a6c;
+            --navy-light: #2b5496;
+            --accent-gold: #f59e0b;
+            --accent-green: #10b981;
+            --accent-red: #ef4444;
+            --bg-gradient: linear-gradient(135deg, #e0ecff 0%, #f4f7fc 100%);
+            --glass-bg: rgba(255, 255, 255, 0.94);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --radius-lg: clamp(16px, 2.5vw, 24px);
+            --radius-md: clamp(10px, 1.5vw, 14px);
+            --shadow: 0 10px 28px -5px rgba(26, 58, 108, 0.14);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header thích ứng mọi màn hình */
+        header {
+            background: linear-gradient(135deg, var(--navy-dark), var(--navy-primary));
+            color: white;
+            padding: clamp(18px, 3.5vw, 30px) clamp(16px, 3vw, 28px);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: clamp(14px, 2.5vw, 22px);
+        }
+
+        header h1 {
+            font-size: clamp(1.25rem, 3.2vw, 1.85rem);
+            margin-bottom: 6px;
+            letter-spacing: 0.4px;
+            line-height: 1.3;
+        }
+
+        header p {
+            font-size: clamp(0.9rem, 2vw, 1.08rem);
+            opacity: 0.92;
+        }
+
+        .badge-student {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: clamp(0.82rem, 1.8vw, 0.98rem);
+            font-weight: 700;
+            margin-top: 10px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(8px, 1.5vw, 14px);
+            margin-bottom: clamp(14px, 2.5vw, 22px);
+        }
+
+        .tab-btn {
+            background: var(--glass-bg);
+            border: 2px solid transparent;
+            padding: clamp(12px, 2vw, 16px) 10px;
+            border-radius: var(--radius-md);
+            font-size: clamp(0.92rem, 2vw, 1.08rem);
+            font-weight: 700;
+            color: var(--navy-primary);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            min-height: 54px;
+            touch-action: manipulation;
+        }
+
+        .tab-btn small {
+            font-size: clamp(0.75rem, 1.5vw, 0.85rem);
+            font-weight: 600;
+            opacity: 0.85;
+        }
+
+        @media (hover: hover) {
+            .tab-btn:hover {
+                transform: translateY(-2px);
+                border-color: var(--navy-light);
+            }
+        }
+
+        .tab-btn.active {
+            background: var(--navy-primary);
+            color: white;
+            box-shadow: 0 8px 18px rgba(26, 58, 108, 0.25);
+        }
+
+        /* Main Card */
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: var(--radius-lg);
+            padding: clamp(16px, 3.2vw, 30px);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            margin-bottom: 20px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            margin-bottom: clamp(14px, 2.5vw, 22px);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            font-size: clamp(0.88rem, 1.8vw, 1.02rem);
+            color: var(--navy-primary);
+            margin-bottom: 8px;
+            gap: 8px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: clamp(10px, 1.5vw, 14px);
+            background: #dce6f7;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--navy-light), var(--accent-green));
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 50px;
+        }
+
+        /* Quiz Styling */
+        .question-box {
+            font-size: clamp(1.06rem, 2.4vw, 1.32rem);
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: clamp(14px, 2.5vw, 22px);
+            line-height: 1.55;
+            word-wrap: break-word;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(10px, 1.8vw, 14px);
+        }
+
+        .option-btn {
+            background: white;
+            border: 2px solid #cbd5e1;
+            padding: clamp(12px, 2vw, 16px) clamp(14px, 2.2vw, 20px);
+            border-radius: var(--radius-md);
+            text-align: left;
+            font-size: clamp(0.96rem, 2vw, 1.12rem);
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 52px;
+            line-height: 1.45;
+            touch-action: manipulation;
+        }
+
+        @media (hover: hover) {
+            .option-btn:hover:not(:disabled) {
+                border-color: var(--navy-primary);
+                background: #f0f6ff;
+                transform: translateX(4px);
+            }
+        }
+
+        .option-btn:active:not(:disabled) {
+            transform: scale(0.99);
+        }
+
+        .option-prefix {
+            background: #e2e8f0;
+            color: var(--navy-dark);
+            width: clamp(30px, 4vw, 36px);
+            height: clamp(30px, 4vw, 36px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: clamp(0.9rem, 1.8vw, 1.05rem);
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background: #ecfdf5;
+            border-color: var(--accent-green);
+            color: #065f46;
+        }
+
+        .option-btn.correct .option-prefix {
+            background: var(--accent-green);
+            color: white;
+        }
+
+        .option-btn.wrong {
+            background: #fef2f2;
+            border-color: var(--accent-red);
+            color: #991b1b;
+        }
+
+        .option-btn.wrong .option-prefix {
+            background: var(--accent-red);
+            color: white;
+        }
+
+        .feedback-banner {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            font-weight: 700;
+            font-size: clamp(0.92rem, 1.9vw, 1.05rem);
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            line-height: 1.45;
+        }
+
+        .feedback-banner.success {
+            background: #d1fae5;
+            color: #065f46;
+            display: flex;
+        }
+
+        .feedback-banner.error {
+            background: #fee2e2;
+            color: #991b1b;
+            display: flex;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: clamp(18px, 3vw, 26px);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .controls-left {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: clamp(11px, 1.8vw, 14px) clamp(16px, 2.5vw, 22px);
+            border-radius: var(--radius-md);
+            border: none;
+            font-size: clamp(0.9rem, 1.8vw, 1.02rem);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 46px;
+            touch-action: manipulation;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-primary { background: var(--navy-primary); color: white; }
+        @media (hover: hover) { .btn-primary:hover { background: var(--navy-dark); } }
+
+        .btn-secondary { background: #e2e8f0; color: var(--navy-dark); }
+        @media (hover: hover) { .btn-secondary:hover { background: #cbd5e1; } }
+
+        .btn-warning { background: var(--accent-gold); color: white; }
+        .btn-success { background: var(--accent-green); color: white; }
+
+        /* Essay & Step Ordering Styling */
+        .essay-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .essay-section-title {
+            font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+            color: var(--navy-primary);
+            border-left: 5px solid var(--accent-gold);
+            padding-left: 12px;
+            font-weight: 700;
+            line-height: 1.4;
+        }
+
+        .flashcard-item {
+            background: white;
+            border: 2px solid #dbeafe;
+            border-radius: var(--radius-md);
+            padding: clamp(14px, 2.2vw, 18px);
+            margin-bottom: 14px;
+        }
+
+        .flashcard-q {
+            font-weight: 700;
+            color: var(--navy-dark);
+            font-size: clamp(0.98rem, 2vw, 1.12rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            cursor: pointer;
+            line-height: 1.45;
+        }
+
+        .flashcard-toggle-tag {
+            font-size: 0.82rem;
+            color: var(--navy-light);
+            background: #eff6ff;
+            padding: 4px 10px;
+            border-radius: 20px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .flashcard-a {
+            background: #f0f7ff;
+            padding: clamp(12px, 2vw, 16px);
+            border-radius: 10px;
+            color: #1e3a8a;
+            font-weight: 600;
+            font-size: clamp(0.94rem, 1.9vw, 1.06rem);
+            line-height: 1.6;
+            border-left: 4px solid var(--navy-light);
+            margin-top: 10px;
+        }
+
+        .keyword {
+            background: #fef08a;
+            padding: 1px 6px;
+            border-radius: 4px;
+            color: #854d0e;
+            font-weight: 700;
+        }
+
+        /* Step Ordering Game */
+        .step-topic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .step-game-box {
+            background: #f8fafc;
+            border: 2px dashed #93c5fd;
+            border-radius: var(--radius-md);
+            padding: clamp(14px, 2.5vw, 22px);
+            margin-bottom: 10px;
+        }
+
+        .step-slots {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 14px 0;
+        }
+
+        .step-slot {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 2px solid #cbd5e1;
+            min-height: 50px;
+            font-size: clamp(0.92rem, 1.9vw, 1.04rem);
+        }
+
+        .step-num {
+            background: var(--navy-primary);
+            color: white;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            flex-shrink: 0;
+        }
+
+        .step-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .step-chip {
+            background: #e0e7ff;
+            color: var(--navy-dark);
+            border: 1.5px solid #a5b4fc;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: clamp(0.9rem, 1.8vw, 1.02rem);
+            text-align: left;
+            line-height: 1.4;
+            min-height: 46px;
+            transition: all 0.2s;
+            touch-action: manipulation;
+        }
+
+        @media (hover: hover) {
+            .step-chip:hover:not(.used) {
+                background: var(--navy-primary);
+                color: white;
+            }
+        }
+
+        .step-chip.used {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        .remove-step {
+            margin-left: auto;
+            color: var(--accent-red);
+            cursor: pointer;
+            font-weight: 700;
+            padding: 4px 8px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Custom Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 37, 68, 0.65);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: clamp(20px, 4vw, 30px);
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-box h3 {
+            color: var(--navy-dark);
+            font-size: clamp(1.2rem, 2.5vw, 1.45rem);
+            margin-bottom: 10px;
+        }
+
+        .modal-box p {
+            color: var(--text-main);
+            margin-bottom: 20px;
+            line-height: 1.55;
+            font-size: clamp(0.95rem, 2vw, 1.05rem);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* MEDIA QUERIES CHI TIẾT CHO TỪNG THIẾT BỊ */
+        /* 1. Điện thoại màn hình nhỏ (iPhone SE, Android nhỏ < 480px) */
+        @media (max-width: 480px) {
+            .nav-tabs {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .tab-btn {
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 12px 16px;
+                min-height: 48px;
+            }
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .controls-left {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                width: 100%;
+            }
+            .controls-left .btn {
+                padding: 10px 6px;
+                font-size: 0.84rem;
+            }
+            #btn-next-mc, #btn-exam-next {
+                width: 100%;
+            }
+            .step-topic-grid {
+                grid-template-columns: 1fr;
+            }
+            .step-chip {
+                width: 100%;
+            }
+        }
+
+        /* 2. Điện thoại lớn & Máy tính bảng (481px - 768px) */
+        @media (min-width: 481px) and (max-width: 768px) {
+            .nav-tabs {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .step-topic-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* 3. PC, Màn hình lớn & TV (>= 1440px) */
+        @media (min-width: 1440px) {
+            .container {
+                max-width: 1040px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>📘 ÔN TẬP CUỐI KÌ I - CÔNG NGHỆ LỚP 3</h1>
+        <p>Hệ thống học thuộc trắc nghiệm & luyện tự luận thông minh</p>
+        <div class="badge-student">🌟 Dành cho bé Cẩm Tiên • Mục tiêu 10 điểm 🌟</div>
+    </header>
+
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab('mc')">
+            <span>🎯 Phần 1: Trắc Nghiệm</span>
+            <small>30 câu trọng tâm</small>
+        </button>
+        <button class="tab-btn" onclick="switchTab('essay')">
+            <span>✍️ Phần 2: Tự Luận</span>
+            <small>Học thuộc & Xếp bước</small>
+        </button>
+        <button class="tab-btn" onclick="switchTab('exam')">
+            <span>🏆 Thi Thử Tổng Hợp</span>
+            <small>Kiểm tra toàn diện</small>
+        </button>
+    </div>
+
+    <!-- TAB 1: TRẮC NGHIỆM -->
+    <div id="tab-mc" class="card">
+        <div class="progress-wrapper">
+            <div class="progress-info">
+                <span id="mc-counter">Câu 1 / 30</span>
+                <span id="mc-score">Đúng: 0 câu</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="mc-progress"></div>
+            </div>
+        </div>
+
+        <div id="mc-quiz-area">
+            <div class="question-box" id="mc-question">Đang tải câu hỏi...</div>
+            <div class="options-list" id="mc-options"></div>
+            <div class="feedback-banner" id="mc-feedback"></div>
+        </div>
+
+        <div class="controls">
+            <div class="controls-left">
+                <button class="btn btn-secondary" onclick="prevMC()">⬅️ Trước</button>
+                <button class="btn btn-warning" onclick="shuffleMC()">🔀 Trộn đề</button>
+                <button class="btn btn-secondary" id="btn-wrong-only" onclick="practiceWrongMC()">🩹 Câu sai (<span id="wrong-count">0</span>)</button>
+            </div>
+            <button class="btn btn-primary" id="btn-next-mc" onclick="nextMC()">Câu tiếp theo ➡️</button>
+        </div>
+    </div>
+
+    <!-- TAB 2: TỰ LUẬN -->
+    <div id="tab-essay" class="card hidden">
+        <div class="essay-header-row">
+            <div class="essay-section-title">1. Học thuộc lòng các khái niệm (Bấm vào câu hỏi để ẩn/hiện đáp án)</div>
+            <button class="btn btn-secondary" onclick="toggleAllAnswers()">👁️ Ẩn/Hiện tất cả</button>
+        </div>
+
+        <div id="essay-flashcards"></div>
+
+        <div class="essay-section-title" style="margin-top:28px; margin-bottom:10px;">2. Trò chơi ghép đúng thứ tự 4 bước (Giống đề thi)</div>
+        <p style="color:var(--text-muted); margin-bottom:14px; font-weight:600; font-size:clamp(0.9rem, 1.8vw, 1rem);">
+            Bé hãy chọn thiết bị bên dưới và bấm chọn lần lượt từng bước từ Bước 1 đến Bước 4 nhé!
+        </p>
+        
+        <div class="step-topic-grid" id="step-topic-buttons"></div>
+
+        <div class="step-game-box" id="step-game-area"></div>
+    </div>
+
+    <!-- TAB 3: THI THỬ TỔNG HỢP -->
+    <div id="tab-exam" class="card hidden">
+        <div id="exam-intro" style="text-align:center; padding: 20px 10px;">
+            <h2 style="color:var(--navy-dark); margin-bottom:10px; font-size:clamp(1.2rem, 2.8vw, 1.6rem);">🚀 Sẵn sàng thử sức bài thi cuối kì chưa nào?</h2>
+            <p style="color:var(--text-muted); margin-bottom:22px; font-size:clamp(0.95rem, 2vw, 1.08rem); line-height:1.6;">
+                Bài thi gồm <strong>20 câu ngẫu nhiên</strong> (bao gồm cả Trắc nghiệm và Các bước Tự luận).<br>
+                Hoàn thành để nhận huy hiệu <strong>Ngôi Sao Công Nghệ</strong> nhé!
+            </p>
+            <button class="btn btn-success" style="font-size:1.1rem; padding:14px 30px;" onclick="startMockExam()">▶️ Bắt đầu làm bài thi</button>
+        </div>
+
+        <div id="exam-running" class="hidden">
+            <div class="progress-info">
+                <span id="exam-counter">Câu 1 / 20</span>
+                <span id="exam-timer">⏱️ 00:00</span>
+            </div>
+            <div class="progress-bar" style="margin-bottom:18px;">
+                <div class="progress-fill" id="exam-progress"></div>
+            </div>
+            <div class="question-box" id="exam-question"></div>
+            <div class="options-list" id="exam-options"></div>
+            <div class="controls">
+                <button class="btn btn-secondary" onclick="prevExam()">⬅️ Quay lại</button>
+                <button class="btn btn-primary" id="btn-exam-next" onclick="nextExam()">Tiếp theo ➡️</button>
+            </div>
+        </div>
+
+        <div id="exam-result" class="hidden" style="text-align:center; padding:10px;"></div>
+    </div>
+</div>
+
+<!-- Custom In-Page Modal -->
+<div class="modal-overlay" id="custom-modal">
+    <div class="modal-box">
+        <h3 id="modal-title">Thông báo</h3>
+        <p id="modal-message"></p>
+        <div id="modal-actions" style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap;"></div>
+    </div>
+</div>
+
+<script>
+    const originalMCData = [
+        { id: 1, q: "Trong các đối tượng sau, đâu là sản phẩm công nghệ?", opts: ["Cây xanh.", "Núi đá.", "Ti vi."], ans: 2 },
+        { id: 2, q: "Đèn học có tác dụng gì?", opts: ["Làm mát căn phòng.", "Bảo quản thức ăn.", "Cung cấp ánh sáng hỗ trợ việc học tập."], ans: 2 },
+        { id: 3, q: "Bộ phận nào của đèn dùng để bật và tắt đèn?", opts: ["Chụp đèn.", "Công tắc.", "Đế đèn."], ans: 1 },
+        { id: 4, q: "Khi sử dụng đèn học, em nên làm gì?", opts: ["Đặt đèn trên mặt bàn bị ướt.", "Dùng tay sờ vào bóng đèn đang sáng.", "Điều chỉnh hướng chiếu sáng phù hợp với vị trí học tập."], ans: 2 },
+        { id: 5, q: "Quạt điện có tác dụng gì?", opts: ["Tạo ra gió, giúp làm mát.", "Chiếu sáng căn phòng.", "Bảo quản thức ăn."], ans: 0 },
+        { id: 6, q: "Bộ phận nào của quạt điện có tác dụng bảo vệ cánh quạt và an toàn cho người sử dụng?", opts: ["Đế quạt.", "Thân quạt.", "Lồng quạt."], ans: 2 },
+        { id: 7, q: "Khi quạt điện đang hoạt động, em thấy quạt rung lắc và phát ra tiếng kêu khác thường. Em nên làm gì?", opts: ["Tiếp tục sử dụng quạt.", "Tắt quạt và báo với người lớn.", "Đưa tay vào lồng quạt kiểm tra."], ans: 1 },
+        { id: 8, q: "Máy thu thanh còn được gọi là gì?", opts: ["Ti vi.", "Ra đi ô.", "Máy tính."], ans: 1 },
+        { id: 9, q: "Đài phát thanh có nhiệm vụ gì?", opts: ["Thu tín hiệu phát thanh và phát ra loa.", "Sản xuất chương trình phát thanh và phát tín hiệu truyền thanh.", "Hiển thị hình ảnh trên màn hình."], ans: 1 },
+        { id: 10, q: "Máy thu hình còn được gọi là gì?", opts: ["Quạt điện.", "Đèn học.", "Ti vi."], ans: 2 },
+        { id: 11, q: "Khi xem ti vi, em nên ngồi như thế nào?", opts: ["Ngồi thật gần màn hình.", "Ngồi nghiêng sang một bên.", "Ngồi chính diện, ngang tầm mắt với màn hình và giữ khoảng cách an toàn."], ans: 2 },
+        { id: 12, q: "Đâu là đối tượng tự nhiên?", opts: ["Quạt điện.", "Đèn học.", "Cây xanh."], ans: 2 },
+        { id: 13, q: "Sản phẩm công nghệ là sản phẩm như thế nào?", opts: ["Do con người tạo ra để phục vụ cuộc sống.", "Có sẵn trong tự nhiên.", "Chỉ dùng để trang trí."], ans: 0 },
+        { id: 14, q: "Bộ phận nào của đèn có tác dụng phát ra ánh sáng?", opts: ["Đế đèn.", "Bóng đèn.", "Công tắc."], ans: 1 },
+        { id: 15, q: "Khi bố trí đèn học, em nên làm gì?", opts: ["Đặt đèn ở vị trí phù hợp để chiếu sáng khu vực học tập.", "Đặt đèn trên bàn ướt.", "Để ánh sáng chiếu thẳng vào mặt."], ans: 0 },
+        { id: 16, q: "Quạt điện tạo ra gì để giúp làm mát?", opts: ["Ánh sáng.", "Âm thanh.", "Gió."], ans: 2 },
+        { id: 17, q: "Bộ phận nào của quạt điện có tác dụng tạo ra gió?", opts: ["Cánh quạt.", "Đế quạt.", "Dây nguồn."], ans: 0 },
+        { id: 18, q: "Để sử dụng quạt điện đúng cách, em cần thực hiện việc nào?", opts: ["Đặt quạt chênh vênh trên ghế.", "Đặt quạt trên bề mặt bằng phẳng, chắc chắn.", "Cho tay vào lồng quạt khi quạt đang chạy."], ans: 1 },
+        { id: 19, q: "Máy thu thanh dùng để làm gì?", opts: ["Xem các chương trình truyền hình.", "Nghe các chương trình phát thanh.", "Chiếu sáng khi học bài."], ans: 1 },
+        { id: 20, q: "Máy thu thanh thu nhận tín hiệu phát thanh từ đài phát thanh qua bộ phận nào?", opts: ["Bóng đèn.", "Cánh quạt.", "Ăng ten."], ans: 2 },
+        { id: 21, q: "Ti vi dùng để xem những chương trình nào?", opts: ["Chương trình truyền hình.", "Chương trình phát thanh chỉ có âm thanh.", "Chương trình chỉ có tiếng nói."], ans: 0 },
+        { id: 22, q: "Đài truyền hình phát tín hiệu truyền hình đến ti vi bằng cách nào?", opts: ["Qua dây nguồn của ti vi.", "Qua ăng ten hoặc cáp truyền hình.", "Qua công tắc điện."], ans: 1 },
+        { id: 23, q: "Trong các đối tượng sau, đâu không phải là sản phẩm công nghệ?", opts: ["Ti vi.", "Quạt điện.", "Con vật."], ans: 2 },
+        { id: 24, q: "Sản phẩm công nghệ trong gia đình thường được sử dụng để phục vụ nhu cầu nào?", opts: ["Ăn, mặc, nghỉ ngơi, học tập và giải trí.", "Chỉ để trang trí.", "Chỉ để vui."], ans: 0 },
+        { id: 25, q: "Bộ phận nào của đèn học có tác dụng giữ cho đèn đứng vững?", opts: ["Bóng đèn.", "Đế đèn.", "Công tắc."], ans: 1 },
+        { id: 26, q: "Khi đèn học có dấu hiệu hư hỏng, em nên làm gì?", opts: ["Tự tháo đèn để sửa.", "Tiếp tục sử dụng.", "Báo với người lớn trong gia đình."], ans: 2 },
+        { id: 27, q: "Quạt điện thường có bộ phận nào sau đây?", opts: ["Chụp đèn.", "Bóng đèn.", "Cánh quạt."], ans: 2 },
+        { id: 28, q: "Loại quạt nào thường được lắp trên trần nhà?", opts: ["Quạt hộp.", "Quạt bàn.", "Quạt trần."], ans: 2 },
+        { id: 29, q: "Khi muốn thay đổi hướng gió của quạt điện có chế độ quay, em sử dụng bộ phận nào?", opts: ["Tuốc năng.", "Dây nguồn.", "Lồng quạt."], ans: 0 },
+        { id: 30, q: "Nếu máy thu thanh thu sóng chưa rõ, em nên làm gì?", opts: ["Tăng âm lượng lên mức lớn nhất.", "Điều chỉnh vị trí hoặc hướng ăng ten phù hợp.", "Đập nhẹ vào máy."], ans: 1 }
+    ];
+
+    const essayCards = [
+        {
+            q: "Câu 1a: Đài phát thanh là nơi làm gì?",
+            a: `Là nơi <span class="keyword">sản xuất</span> các chương trình phát thanh và <span class="keyword">phát tín hiệu</span> truyền thanh qua <span class="keyword">ăng ten</span>.`
+        },
+        {
+            q: "Câu 1b: Máy thu thanh là thiết bị làm gì?",
+            a: `Là thiết bị <span class="keyword">thu nhận</span> các tín hiệu truyền thanh qua <span class="keyword">ăng ten</span> và <span class="keyword">phát ra loa</span>.`
+        },
+        {
+            q: "Câu 6: Em hãy cho biết đài truyền hình và máy thu hình (ti vi) có mối quan hệ như thế nào?",
+            a: `- <span class="keyword">Đài truyền hình</span> là nơi sản xuất chương trình truyền hình, phát tín hiệu truyền hình qua ăng ten hoặc truyền qua cáp truyền hình.<br>
+                - <span class="keyword">Máy thu hình (ti vi)</span> là thiết bị truyền hình, phát hình ảnh trên màn hình và âm thanh ra loa.`
+        },
+        {
+            q: "Câu 2: Các bước sử dụng Ti vi đúng cách (4 bước)",
+            a: `<strong>Bước 1:</strong> Bật ti vi.<br>
+                <strong>Bước 2:</strong> Điều chỉnh kênh.<br>
+                <strong>Bước 3:</strong> Điều chỉnh âm lượng.<br>
+                <strong>Bước 4:</strong> Tắt ti vi khi không sử dụng.`
+        },
+        {
+            q: "Câu 3: Các bước sử dụng Máy thu thanh đúng cách (4 bước)",
+            a: `<strong>Bước 1:</strong> Bật công tắc nguồn.<br>
+                <strong>Bước 2:</strong> Chọn kênh phát thanh.<br>
+                <strong>Bước 3:</strong> Điều chỉnh âm lượng.<br>
+                <strong>Bước 4:</strong> Tắt nguồn khi không sử dụng.`
+        },
+        {
+            q: "Câu 4: Các bước sử dụng Đèn học đúng cách (4 bước)",
+            a: `<strong>Bước 1:</strong> Đặt đèn ở vị trí phù hợp.<br>
+                <strong>Bước 2:</strong> Bật đèn.<br>
+                <strong>Bước 3:</strong> Điều chỉnh độ cao, độ sáng và hướng chiếu của đèn.<br>
+                <strong>Bước 4:</strong> Tắt đèn khi không sử dụng.`
+        },
+        {
+            q: "Câu 5: Các bước sử dụng Quạt điện đúng cách (4 bước)",
+            a: `<strong>Bước 1:</strong> Đặt quạt điện trên bề mặt bằng phẳng, chắc chắn.<br>
+                <strong>Bước 2:</strong> Bật quạt và chọn tốc độ quay của cánh quạt.<br>
+                <strong>Bước 3:</strong> Điều chỉnh hướng gió.<br>
+                <strong>Bước 4:</strong> Tắt quạt khi không sử dụng.`
+        }
+    ];
+
+    const stepGames = [
+        {
+            title: "📺 Sử dụng Ti vi",
+            steps: [
+                "Bật ti vi.",
+                "Điều chỉnh kênh.",
+                "Điều chỉnh âm lượng.",
+                "Tắt ti vi khi không sử dụng."
+            ]
+        },
+        {
+            title: "📻 Sử dụng Máy thu thanh",
+            steps: [
+                "Bật công tắc nguồn.",
+                "Chọn kênh phát thanh.",
+                "Điều chỉnh âm lượng.",
+                "Tắt nguồn khi không sử dụng."
+            ]
+        },
+        {
+            title: "💡 Sử dụng Đèn học",
+            steps: [
+                "Đặt đèn ở vị trí phù hợp.",
+                "Bật đèn.",
+                "Điều chỉnh độ cao, độ sáng và hướng chiếu của đèn.",
+                "Tắt đèn khi không sử dụng."
+            ]
+        },
+        {
+            title: "🌀 Sử dụng Quạt điện",
+            steps: [
+                "Đặt quạt điện trên bề mặt bằng phẳng, chắc chắn.",
+                "Bật quạt và chọn tốc độ quay của cánh quạt.",
+                "Điều chỉnh hướng gió.",
+                "Tắt quạt khi không sử dụng."
+            ]
+        }
+    ];
+
+    let mcList = [...originalMCData];
+    let mcIndex = 0;
+    let mcUserAnswers = {};
+    let mcWrongIds = new Set();
+    let isWrongMode = false;
+
+    function showModal(title, message, buttons = [{ text: "Đã hiểu", class: "btn-primary", onClick: closeModal }]) {
+        document.getElementById("modal-title").innerText = title;
+        document.getElementById("modal-message").innerHTML = message;
+        const actionDiv = document.getElementById("modal-actions");
+        actionDiv.innerHTML = "";
+        buttons.forEach(b => {
+            const btn = document.createElement("button");
+            btn.className = `btn ${b.class}`;
+            btn.innerText = b.text;
+            btn.onclick = () => {
+                closeModal();
+                if (b.onClick) b.onClick();
+            };
+            actionDiv.appendChild(btn);
+        });
+        document.getElementById("custom-modal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("custom-modal").style.display = "none";
+    }
+
+    function switchTab(tab) {
+        document.querySelectorAll(".tab-btn").forEach((b, i) => {
+            b.classList.remove("active");
+            if ((tab === 'mc' && i === 0) || (tab === 'essay' && i === 1) || (tab === 'exam' && i === 2)) {
+                b.classList.add("active");
+            }
+        });
+        document.getElementById("tab-mc").classList.add("hidden");
+        document.getElementById("tab-essay").classList.add("hidden");
+        document.getElementById("tab-exam").classList.add("hidden");
+        document.getElementById(`tab-${tab}`).classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMC() {
+        const item = mcList[mcIndex];
+        const total = mcList.length;
+        document.getElementById("mc-counter").innerText = `${isWrongMode ? '[Ôn câu sai] ' : ''}Câu ${mcIndex + 1} / ${total}`;
+        
+        const correctCount = Object.values(mcUserAnswers).filter(v => v.isCorrect).length;
+        document.getElementById("mc-score").innerText = `Đúng: ${correctCount} câu`;
+        document.getElementById("wrong-count").innerText = mcWrongIds.size;
+        document.getElementById("mc-progress").style.width = `${((mcIndex + 1) / total) * 100}%`;
+
+        document.getElementById("mc-question").innerText = `Câu ${item.id}: ${item.q}`;
+        const optionsDiv = document.getElementById("mc-options");
+        optionsDiv.innerHTML = "";
+
+        const letters = ["A", "B", "C", "D"];
+        const saved = mcUserAnswers[item.id];
+        const feedback = document.getElementById("mc-feedback");
+        feedback.className = "feedback-banner";
+        feedback.style.display = "none";
+
+        item.opts.forEach((optText, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.innerHTML = `<span class="option-prefix">${letters[idx]}</span> <span>${optText}</span>`;
+            
+            if (saved) {
+                btn.disabled = true;
+                if (idx === item.ans) btn.classList.add("correct");
+                else if (idx === saved.selected) btn.classList.add("wrong");
+            } else {
+                btn.onclick = () => selectMCAnswer(idx);
+            }
+            optionsDiv.appendChild(btn);
+        });
+
+        if (saved) {
+            if (saved.isCorrect) {
+                feedback.className = "feedback-banner success";
+                feedback.innerHTML = "<span>🎉 Giỏi quá Cẩm Tiên ơi! Đáp án chính xác!</span>";
+            } else {
+                feedback.className = "feedback-banner error";
+                feedback.innerHTML = `<span>💡 Chưa đúng rồi! Đáp án đúng là: <strong>${letters[item.ans]}. ${item.opts[item.ans]}</strong></span>`;
+            }
+        }
+    }
+
+    function selectMCAnswer(selectedIdx) {
+        const item = mcList[mcIndex];
+        const isCorrect = selectedIdx === item.ans;
+        mcUserAnswers[item.id] = { selected: selectedIdx, isCorrect };
+
+        if (!isCorrect) {
+            mcWrongIds.add(item.id);
+        } else {
+            mcWrongIds.delete(item.id);
+        }
+        renderMC();
+    }
+
+    function nextMC() {
+        if (mcIndex < mcList.length - 1) {
+            mcIndex++;
+            renderMC();
+        } else {
+            const correctCount = Object.values(mcUserAnswers).filter(v => v.isCorrect).length;
+            showModal("🎊 Hoàn thành lượt ôn tập!", `Bé đã trả lời đúng <strong>${correctCount}/${originalMCData.length}</strong> câu trắc nghiệm.<br>${mcWrongIds.size > 0 ? `Còn ${mcWrongIds.size} câu sai, bé bấm nút <b>Câu sai</b> để luyện lại cho nhớ nhé!` : "Xuất sắc! Bé đã thuộc hết 30 câu rồi!"}`);
+        }
+    }
+
+    function prevMC() {
+        if (mcIndex > 0) {
+            mcIndex--;
+            renderMC();
+        }
+    }
+
+    function shuffleMC() {
+        isWrongMode = false;
+        mcList = [...originalMCData].sort(() => Math.random() - 0.5);
+        mcIndex = 0;
+        mcUserAnswers = {};
+        renderMC();
+        showModal("🔀 Đã trộn câu hỏi!", "Thứ tự 30 câu trắc nghiệm đã được xáo trộn ngẫu nhiên để bé luyện phản xạ tốt hơn nhé!");
+    }
+
+    function practiceWrongMC() {
+        if (isWrongMode) {
+            isWrongMode = false;
+            mcList = [...originalMCData];
+            mcIndex = 0;
+            renderMC();
+            return;
+        }
+        if (mcWrongIds.size === 0) {
+            showModal("🌟 Tuyệt vời!", "Hiện tại bé chưa có câu nào làm sai cả!");
+            return;
+        }
+        isWrongMode = true;
+        mcList = originalMCData.filter(q => mcWrongIds.has(q.id));
+        mcList.forEach(q => delete mcUserAnswers[q.id]);
+        mcIndex = 0;
+        renderMC();
+    }
+
+    let allAnswersVisible = true;
+    function renderEssayCards() {
+        const container = document.getElementById("essay-flashcards");
+        container.innerHTML = "";
+        essayCards.forEach((item, idx) => {
+            const div = document.createElement("div");
+            div.className = "flashcard-item";
+            div.innerHTML = `
+                <div class="flashcard-q" onclick="toggleSingleAnswer(${idx})">
+                    <span>${item.q}</span>
+                    <span class="flashcard-toggle-tag">Ẩn/Hiện</span>
+                </div>
+                <div class="flashcard-a" id="essay-ans-${idx}">${item.a}</div>
+            `;
+            container.appendChild(div);
+        });
+    }
+
+    function toggleSingleAnswer(idx) {
+        const el = document.getElementById(`essay-ans-${idx}`);
+        el.classList.toggle("hidden");
+    }
+
+    function toggleAllAnswers() {
+        allAnswersVisible = !allAnswersVisible;
+        essayCards.forEach((_, idx) => {
+            const el = document.getElementById(`essay-ans-${idx}`);
+            if (allAnswersVisible) el.classList.remove("hidden");
+            else el.classList.add("hidden");
+        });
+    }
+
+    let currentStepGameIdx = 0;
+    let selectedSteps = [null, null, null, null];
+    let shuffledPool = [];
+
+    function initStepGameButtons() {
+        const btnGroup = document.getElementById("step-topic-buttons");
+        btnGroup.innerHTML = "";
+        stepGames.forEach((g, idx) => {
+            const btn = document.createElement("button");
+            btn.className = `btn ${idx === currentStepGameIdx ? 'btn-primary' : 'btn-secondary'}`;
+            btn.innerText = g.title;
+            btn.onclick = () => loadStepGame(idx);
+            btnGroup.appendChild(btn);
+        });
+    }
+
+    function loadStepGame(idx) {
+        currentStepGameIdx = idx;
+        selectedSteps = [null, null, null, null];
+        shuffledPool = stepGames[idx].steps
+            .map((text, origIdx) => ({ text, origIdx }))
+            .sort(() => Math.random() - 0.5);
+        initStepGameButtons();
+        renderStepGame();
+    }
+
+    function renderStepGame() {
+        const area = document.getElementById("step-game-area");
+        const game = stepGames[currentStepGameIdx];
+        
+        let slotsHtml = `<h3 style="color:var(--navy-dark); margin-bottom:10px; font-size:clamp(1.02rem, 2.2vw, 1.2rem);">Hãy xếp đúng thứ tự: ${game.title}</h3><div class="step-slots">`;
+        for (let i = 0; i < 4; i++) {
+            const chosen = selectedSteps[i];
+            slotsHtml += `
+                <div class="step-slot">
+                    <span class="step-num">Bước ${i + 1}</span>
+                    <span style="font-weight:600; color:${chosen ? 'var(--navy-dark)' : '#94a3b8'}; line-height:1.4;">
+                        ${chosen ? chosen.text : 'Bấm thẻ bên dưới để điền...'}
+                    </span>
+                    ${chosen ? `<span class="remove-step" onclick="removeStepSlot(${i})">✕ Xóa</span>` : ''}
+                </div>
+            `;
+        }
+        slotsHtml += `</div>`;
+
+        let poolHtml = `<div class="step-pool">`;
+        shuffledPool.forEach((chip, poolIdx) => {
+            const isUsed = selectedSteps.some(s => s && s.origIdx === chip.origIdx);
+            poolHtml += `<button class="step-chip ${isUsed ? 'used' : ''}" onclick="pickStepChip(${poolIdx})">${chip.text}</button>`;
+        });
+        poolHtml += `</div>`;
+
+        const isFull = selectedSteps.every(s => s !== null);
+        const actionHtml = `
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-success" onclick="checkStepOrder()" ${!isFull ? 'style="opacity:0.65"' : ''}>✅ Kiểm tra kết quả</button>
+                <button class="btn btn-secondary" onclick="loadStepGame(${currentStepGameIdx})">🔄 Làm lại</button>
+            </div>
+        `;
+
+        area.innerHTML = slotsHtml + poolHtml + actionHtml;
+    }
+
+    function pickStepChip(poolIdx) {
+        const emptySlot = selectedSteps.findIndex(s => s === null);
+        if (emptySlot === -1) return;
+        selectedSteps[emptySlot] = shuffledPool[poolIdx];
+        renderStepGame();
+    }
+
+    function removeStepSlot(slotIdx) {
+        selectedSteps[slotIdx] = null;
+        renderStepGame();
+    }
+
+    function checkStepOrder() {
+        if (selectedSteps.some(s => s === null)) {
+            showModal("⚠️ Chưa điền đủ!", "Bé hãy chọn đủ cả 4 bước trước khi bấm kiểm tra nhé!");
+            return;
+        }
+        const isAllRight = selectedSteps.every((s, idx) => s.origIdx === idx);
+        if (isAllRight) {
+            showModal("🏆 Tuyệt vời ông mặt trời!", `Bé Cẩm Tiên đã sắp xếp chính xác tuyệt đối 4 bước của phần <strong>${stepGames[currentStepGameIdx].title}</strong>!`);
+        } else {
+            let correctText = stepGames[currentStepGameIdx].steps.map((t, i) => `<strong>Bước ${i+1}:</strong> ${t}`).join("<br>");
+            showModal("💡 Cố lên bé ơi!", `Có bước bị nhầm thứ tự rồi. Thứ tự đúng là:<br><div style="text-align:left; background:#f1f5f9; padding:12px; border-radius:8px; margin-top:8px; line-height:1.6;">${correctText}</div>`);
+        }
+    }
+
+    let examQuestions = [];
+    let examIndex = 0;
+    let examAnswers = [];
+    let examTimerInterval = null;
+    let examSeconds = 0;
+
+    function buildExamBank() {
+        const essayStepQuestions = [
+            { q: "[Tự luận] Đài phát thanh là nơi làm gì?", opts: ["Là nơi sản xuất các chương trình phát thanh và phát tín hiệu truyền thanh qua ăng ten.", "Là thiết bị thu nhận các tín hiệu truyền thanh qua ăng ten và phát ra loa."], ans: 0 },
+            { q: "[Tự luận] Máy thu thanh là thiết bị làm gì?", opts: ["Là nơi sản xuất các chương trình phát thanh và phát tín hiệu truyền thanh qua ăng ten.", "Là thiết bị thu nhận các tín hiệu truyền thanh qua ăng ten và phát ra loa."], ans: 1 },
+            { q: "[Tự luận] Bước 2 khi sử dụng ti vi đúng cách là gì?", opts: ["Bật ti vi.", "Điều chỉnh kênh.", "Điều chỉnh âm lượng.", "Tắt ti vi khi không sử dụng."], ans: 1 },
+            { q: "[Tự luận] Bước 3 khi sử dụng máy thu thanh là gì?", opts: ["Bật công tắc nguồn.", "Chọn kênh phát thanh.", "Điều chỉnh âm lượng.", "Tắt nguồn khi không sử dụng."], ans: 2 },
+            { q: "[Tự luận] Bước 3 khi sử dụng đèn học đúng cách là gì?", opts: ["Đặt đèn ở vị trí phù hợp.", "Bật đèn.", "Điều chỉnh độ cao, độ sáng và hướng chiếu của đèn.", "Tắt đèn khi không sử dụng."], ans: 2 },
+            { q: "[Tự luận] Bước 2 khi sử dụng quạt điện đúng cách là gì?", opts: ["Đặt quạt điện trên bề mặt bằng phẳng, chắc chắn.", "Bật quạt và chọn tốc độ quay của cánh quạt.", "Điều chỉnh hướng gió.", "Tắt quạt khi không sử dụng."], ans: 1 }
+        ];
+
+        const part1 = [...originalMCData].sort(() => Math.random() - 0.5).slice(0, 14);
+        const part2 = [...essayStepQuestions].sort(() => Math.random() - 0.5);
+        return [...part1, ...part2];
+    }
+
+    function startMockExam() {
+        examQuestions = buildExamBank();
+        examIndex = 0;
+        examAnswers = new Array(examQuestions.length).fill(null);
+        examSeconds = 0;
+
+        document.getElementById("exam-intro").classList.add("hidden");
+        document.getElementById("exam-result").classList.add("hidden");
+        document.getElementById("exam-running").classList.remove("hidden");
+
+        clearInterval(examTimerInterval);
+        examTimerInterval = setInterval(() => {
+            examSeconds++;
+            const m = String(Math.floor(examSeconds / 60)).padStart(2, '0');
+            const s = String(examSeconds % 60).padStart(2, '0');
+            document.getElementById("exam-timer").innerText = `⏱️ ${m}:${s}`;
+        }, 1000);
+
+        renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+        const item = examQuestions[examIndex];
+        const total = examQuestions.length;
+        document.getElementById("exam-counter").innerText = `Câu ${examIndex + 1} / ${total}`;
+        document.getElementById("exam-progress").style.width = `${((examIndex + 1) / total) * 100}%`;
+        document.getElementById("exam-question").innerText = `Câu ${examIndex + 1}: ${item.q}`;
+
+        const optDiv = document.getElementById("exam-options");
+        optDiv.innerHTML = "";
+        const letters = ["A", "B", "C", "D"];
+
+        item.opts.forEach((optText, idx) => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            if (examAnswers[examIndex] === idx) {
+                btn.style.borderColor = "var(--navy-primary)";
+                btn.style.background = "#dbeafe";
+            }
+            btn.innerHTML = `<span class="option-prefix">${letters[idx]}</span> <span>${optText}</span>`;
+            btn.onclick = () => {
+                examAnswers[examIndex] = idx;
+                renderExamQuestion();
+            };
+            optDiv.appendChild(btn);
+        });
+
+        const nextBtn = document.getElementById("btn-exam-next");
+        nextBtn.innerText = examIndex === total - 1 ? "🏁 Nộp bài thi" : "Tiếp theo ➡️";
+    }
+
+    function prevExam() {
+        if (examIndex > 0) {
+            examIndex--;
+            renderExamQuestion();
+        }
+    }
+
+    function nextExam() {
+        if (examIndex < examQuestions.length - 1) {
+            examIndex++;
+            renderExamQuestion();
+        } else {
+            const unanswered = examAnswers.filter(a => a === null).length;
+            if (unanswered > 0) {
+                showModal("📝 Vẫn còn câu chưa làm!", `Bé còn <strong>${unanswered}</strong> câu chưa chọn đáp án. Bé có chắc muốn nộp bài luôn không?`, [
+                    { text: "Quay lại làm tiếp", class: "btn-secondary" },
+                    { text: "Nộp bài luôn", class: "btn-success", onClick: finishMockExam }
+                ]);
+            } else {
+                finishMockExam();
+            }
+        }
+    }
+
+    function finishMockExam() {
+        clearInterval(examTimerInterval);
+        document.getElementById("exam-running").classList.add("hidden");
+        const resDiv = document.getElementById("exam-result");
+        resDiv.classList.remove("hidden");
+
+        let score = 0;
+        let reviewHtml = `<div style="text-align:left; margin-top:20px; max-height:55vh; overflow-y:auto; padding-right:6px;">`;
+        
+        examQuestions.forEach((q, i) => {
+            const isRight = examAnswers[i] === q.ans;
+            if (isRight) score++;
+            reviewHtml += `
+                <div style="padding:12px; margin-bottom:10px; border-radius:10px; background:${isRight ? '#ecfdf5' : '#fef2f2'}; border:1px solid ${isRight ? '#6ee7b7' : '#fca5a5'}; line-height:1.5;">
+                    <strong>Câu ${i+1}:</strong> ${q.q}<br>
+                    <span style="color:${isRight ? '#065f46' : '#991b1b'}; font-weight:700;">
+                        ${isRight ? '✅ Bé chọn đúng' : `❌ Bé chọn: ${examAnswers[i] !== null ? q.opts[examAnswers[i]] : 'Chưa chọn'} → Đáp án đúng: ${q.opts[q.ans]}`}
+                    </span>
+                </div>
+            `;
+        });
+        reviewHtml += `</div>`;
+
+        const point10 = ((score / examQuestions.length) * 10).toFixed(1).replace('.', ',');
+        resDiv.innerHTML = `
+            <h2 style="color:var(--navy-dark); font-size:clamp(1.2rem, 2.6vw, 1.6rem);">🎉 KẾT QUẢ BÀI THI CỦA CẨM TIÊN 🎉</h2>
+            <div style="font-size:clamp(2rem, 5vw, 2.8rem); font-weight:700; color:var(--accent-green); margin:12px 0;">${point10} điểm</div>
+            <p style="font-weight:700; color:var(--navy-primary);">Đúng ${score} / ${examQuestions.length} câu</p>
+            ${reviewHtml}
+            <button class="btn btn-primary" style="margin-top:18px; width:100%; max-width:260px;" onclick="startMockExam()">🔄 Thi lại đề mới</button>
+        `;
+    }
+
+    renderMC();
+    renderEssayCards();
+    loadStepGame(0);
+</script>
+</body>
+</html>
